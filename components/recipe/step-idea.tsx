@@ -1,12 +1,7 @@
-/* oxlint-disable jsx-a11y/prefer-tag-over-role --
- * The starter row is a labelled set of buttons, not form fields. <fieldset>
- * carries `min-inline-size: min-content`, which would change the wrapping of
- * the chip row, so the group is a div with role="group". */
-
+import { Check, Plus } from 'lucide-react';
 import { starters } from '@/lib/recipe/starters';
 import type { Recipe } from '@/lib/recipe/types';
-import { IDEA_MAX, NAME_MAX } from '@/lib/recipe/url-state';
-import { StepHeading } from './step-heading';
+import { IDEA_MAX, NAME_MAX, encodeRecipe } from '@/lib/recipe/url-state';
 
 type Props = {
   recipe: Recipe;
@@ -24,58 +19,82 @@ export function StepIdea({
   onStarter,
 }: Props) {
   return (
-    <section className="recipe-step" aria-labelledby="idea-title">
-      <StepHeading
-        number="01"
-        label="The starting point"
-        titleId="idea-title"
-        title="What should exist after this?"
-      />
-
-      <div className="idea-fields">
-        <label htmlFor="project-name">Give it a working name</label>
-        <input
-          id="project-name"
-          className="recipe-input"
-          maxLength={NAME_MAX}
-          value={recipe.name}
-          onChange={(event) => onName(event.target.value)}
-        />
-        <label htmlFor="project-idea">Describe the idea in one sentence</label>
-        <textarea
-          id="project-idea"
-          className="recipe-textarea"
-          maxLength={IDEA_MAX}
-          value={recipe.idea}
-          onChange={(event) => onIdea(event.target.value)}
-        />
-        <label htmlFor="project-audience">Who is it for?</label>
-        <input
-          id="project-audience"
-          className="recipe-input"
-          maxLength={NAME_MAX}
-          placeholder="e.g. neighbors in the East Side who like cooking"
-          value={recipe.audience}
-          onChange={(event) => onAudience(event.target.value)}
-        />
+    <section aria-labelledby="idea-title">
+      <p className="eyebrow">
+        ChatGPT Sites <span /> 2-minute prompt builder
+      </p>
+      <h1 id="idea-title">
+        What are you <em>building?</em>
+      </h1>
+      <p className="intro">
+        Start with an example or your own idea. We’ll turn six choices into a
+        prompt you can paste into ChatGPT Sites.
+      </p>
+      <div className="examples-title">
+        <strong>Try an example</strong>
+        <button onClick={() => onStarter(-1)}>
+          <Plus size={16} />
+          Start blank
+        </button>
       </div>
-
-      <div
-        className="starter-row"
-        role="group"
-        aria-label="Starter idea examples"
-      >
-        <span className="utility-label">Try an example</span>
-        {starters.map((starter, index) => (
-          <button
-            key={starter.name}
-            type="button"
-            className="starter-chip"
-            onClick={() => onStarter(index)}
-          >
-            {starter.name}
-          </button>
-        ))}
+      <div className="starter-row">
+        {starters.map(({ name, recipe: sample }, i) => {
+          const selected = encodeRecipe(recipe) === encodeRecipe(sample);
+          return (
+            <button
+              key={name}
+              className="starter"
+              aria-pressed={selected}
+              onClick={() => onStarter(i)}
+            >
+              <span className={'swatch art-' + sample.shape}>
+                {selected && (
+                  <span>
+                    <Check size={15} strokeWidth={3} />
+                  </span>
+                )}
+              </span>
+              <strong>{name}</strong>
+            </button>
+          );
+        })}
+      </div>
+      <div className="idea-fields">
+        <label>
+          Site name
+          <input
+            id="project-name"
+            className="recipe-input"
+            maxLength={NAME_MAX}
+            value={recipe.name}
+            placeholder="e.g. East Side Supper Club"
+            onChange={(e) => onName(e.target.value)}
+          />
+        </label>
+        <label>
+          What should visitors be able to do?
+          <textarea
+            id="project-idea"
+            className="recipe-textarea"
+            rows={2}
+            maxLength={IDEA_MAX}
+            value={recipe.idea}
+            placeholder="See the next dinner menu, meet the hosts and reserve a seat."
+            onChange={(e) => onIdea(e.target.value)}
+          />
+        </label>
+        <label>
+          Who is it for? <span>(optional)</span>
+          <textarea
+            rows={1}
+            id="project-audience"
+            className="recipe-input"
+            maxLength={NAME_MAX}
+            value={recipe.audience}
+            placeholder="e.g. Neighbors who love cooking"
+            onChange={(e) => onAudience(e.target.value)}
+          />
+        </label>
       </div>
     </section>
   );

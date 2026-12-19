@@ -37,6 +37,12 @@ describe('starters', () => {
     }
   });
 
+  it('keeps the purpose independent of the selected visual style', () => {
+    for (const { recipe } of starters) {
+      expect(recipe.idea).not.toMatch(/cinematic|editorial|playful|precise/i);
+    }
+  });
+
   it('fills every field', () => {
     for (const { recipe } of starters) {
       expect(recipe.idea.length).toBeGreaterThan(0);

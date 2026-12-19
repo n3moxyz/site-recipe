@@ -1,10 +1,7 @@
 export function ResourceFooter() {
   return (
     <footer className="resource-footer">
-      <p>
-        Want to go deeper? Browse the source vocabulary and inspiration
-        libraries after your first draft—not before it.
-      </p>
+      <p>Explore the design references</p>
       <nav aria-label="Design reference libraries">
         <a href="https://namethatui.com/" target="_blank" rel="noreferrer">
           Name That UI

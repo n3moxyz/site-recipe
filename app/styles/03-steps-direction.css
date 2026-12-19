@@ -5,6 +5,8 @@
 }
 
 .direction-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   padding: 0;
   border: 1px solid var(--ink);
@@ -12,7 +14,7 @@
   background: white;
   color: inherit;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition:
     box-shadow 180ms ease,
     transform 180ms ease;
@@ -27,88 +29,8 @@
   box-shadow: 6px 6px 0 var(--blue);
 }
 
-.direction-preview {
-  display: flex;
-  min-height: 190px;
-  padding: 24px;
-  flex-direction: column;
-  border-bottom: 1px solid var(--ink);
-}
-
-.preview-kicker {
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.preview-title {
-  max-width: 250px;
-  margin-top: auto;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.55rem, 3vw, 2.45rem);
-  font-weight: 680;
-  letter-spacing: -0.06em;
-  line-height: 0.95;
-}
-
-.preview-rule {
-  height: 1px;
-  margin: 14px 0;
-  background: currentColor;
-}
-
-.preview-blocks {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 0.6fr;
-  gap: 5px;
-}
-
-.preview-blocks i {
-  height: 12px;
-  border: 1px solid currentColor;
-}
-
-.preview-editorial {
-  background: #e9e6dd;
-}
-
-.preview-playful {
-  background: var(--yellow);
-  color: #2b1b18;
-}
-
-.preview-playful .preview-title {
-  transform: rotate(-2deg);
-}
-
-.preview-playful .preview-blocks i {
-  border-radius: 999px;
-  background: var(--coral);
-}
-
-.preview-precise {
-  background:
-    linear-gradient(to right, rgb(36 84 255 / 0.12) 1px, transparent 1px),
-    var(--blue-soft);
-  background-size: 18px 18px;
-}
-
-.preview-precise .preview-title {
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(1.25rem, 2.5vw, 2rem);
-  letter-spacing: -0.04em;
-}
-
-.preview-cinematic {
-  background: #17221b;
-  color: white;
-}
-
-.preview-cinematic .preview-title {
-  font-weight: 480;
-}
-
 .direction-card__copy {
+  width: 100%;
   display: flex;
   min-height: 104px;
   align-items: flex-start;
@@ -180,7 +102,7 @@
   background: rgb(255 255 255 / 0.75);
   color: inherit;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition:
     background 160ms ease,
     box-shadow 160ms ease,
@@ -280,7 +202,7 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 }
 
 .section-choice:nth-child(2n) {

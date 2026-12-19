@@ -1,0 +1,18 @@
+<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="clay"><stop stop-color="#8b3826"/><stop offset=".28" stop-color="#c55134"/><stop offset=".75" stop-color="#ee8659"/><stop offset="1" stop-color="#feac79"/></linearGradient>
+<linearGradient id="china"><stop stop-color="#ac795d"/><stop offset=".5" stop-color="#f3d5a3"/><stop offset="1" stop-color="#fff1c8"/></linearGradient>
+</defs>
+<path fill="#f7c686" d="M0 0H800V480H0Z"/><circle cx="540" cy="215" r="196" fill="#ffeabb"/>
+<path fill="#db9162" d="M0 321H800V480H0Z"/><ellipse cx="437" cy="386" rx="284" ry="22" fill="#a4583e"/>
+<path fill="url(#clay)" d="M330 81H465C398 206 620 140 484 375Q394 403 311 375C171 139 406 206 330 81Z"/>
+<ellipse cx="397" cy="81" rx="68" ry="9" fill="#68261a"/>
+<path fill="none" stroke="#ffba78" stroke-width="5" d="M275 232Q385 274 521 232M275 244Q385 286 521 244M275 256Q385 298 521 256"/>
+<path fill="none" stroke="#dca373" stroke-width="24" d="M626 246C744 171 715 346 616 322"/>
+<path fill="url(#china)" d="M484 219H648Q654 354 618 368Q556 381 511 368Q484 351 484 219"/>
+<ellipse cx="566" cy="219" rx="82" ry="11" fill="#875237"/>
+<path fill="#274780" d="M484 253Q525 232 565 264T648 250V276Q590 311 552 281T485 277Z"/>
+<path fill="#274780" d="M145 292H395Q375 404 274 406T145 292"/>
+<ellipse cx="270" cy="292" rx="125" ry="16" fill="#102543"/>
+<path fill="none" stroke="#fff0b8" stroke-width="6" d="M159 332Q263 356 380 332"/>
+</svg>

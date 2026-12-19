@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Check, KeyRound } from 'lucide-react';
 
 import { accessOptions } from '@/lib/recipe/catalog';
@@ -12,21 +11,20 @@ type Props = {
   hints: Hint[];
   onSelect: (id: AccessOption) => void;
   /** The finish panel, which lives at the end of this step. */
-  children: ReactNode;
 };
 
-export function StepAccess({ access, hints, onSelect, children }: Props) {
+export function StepAccess({ access, hints, onSelect }: Props) {
   return (
     <section id="access" className="recipe-step" aria-labelledby="access-title">
       <StepHeading
         number="06"
         label="Access and trust"
         titleId="access-title"
-        title="Does this site need a door?"
+        title="Who can visit?"
       >
         <p>
-          Use the least restrictive sign-in that protects what actually needs
-          protecting.
+          This sets a requirement for your prompt. It won’t change who can see
+          this recipe.
         </p>
       </StepHeading>
 
@@ -61,13 +59,11 @@ export function StepAccess({ access, hints, onSelect, children }: Props) {
       <div className="trust-note">
         <KeyRound aria-hidden="true" />
         <p>
-          <strong>Plan the gate; don’t fake the security.</strong> Real sign-in
-          needs secure server-side setup, protected data rules, and clear
-          account recovery. This recipe records the requirement for the build.
+          <strong>Sign-in needs a working backend.</strong> Real sign-in needs
+          secure server-side setup, protected data rules, and clear account
+          recovery. This recipe records the requirement for the build.
         </p>
       </div>
-
-      {children}
     </section>
   );
 }

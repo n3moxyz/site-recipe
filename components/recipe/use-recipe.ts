@@ -76,26 +76,6 @@ function writeHash(recipe: Recipe) {
 }
 
 /**
- * "Start over" sits at the bottom of the page, so scrolling to the top while
- * focus stays on the button strands keyboard and screen-reader users on an
- * off-screen element — the next Tab throws the viewport back down (WCAG
- * 2.4.3). Moving focus to the first field fixes both: it lands where the user
- * now starts, and the scroll brings it into view. The `#top` scroll stays as a
- * fallback in case the field is not in the DOM. Neither call passes
- * `behavior`, so both inherit the page's `scroll-behavior` — smooth normally,
- * instant under the reduced-motion block in app/globals.css.
- */
-function focusStart() {
-  const field = document.getElementById('project-name');
-  if (field) {
-    field.focus({ preventScroll: true });
-    field.scrollIntoView({ block: 'center' });
-    return;
-  }
-  document.getElementById('top')?.scrollIntoView();
-}
-
-/**
  * Owns the whole recipe. Every write goes through `update()`, which runs the
  * pure helpers from `lib/recipe`, pulses the live brief, and debounces the URL
  * hash — so the catalog-order and 'plain'-exclusivity invariants hold no
@@ -162,7 +142,6 @@ export function useRecipe() {
 
     reset: () => {
       update(emptyRecipe);
-      focusStart();
     },
 
     /** Share reads `location.href`, so the pending hash must land first. */

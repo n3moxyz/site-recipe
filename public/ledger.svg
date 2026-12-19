@@ -1,0 +1,8 @@
+<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="lines" width="36" height="36" patternUnits="userSpaceOnUse"><path stroke="#85a5ff" fill="none" d="M0 36V0H36"/></pattern></defs>
+<path fill="#b6cfff" d="M0 0H800V480H0Z"/><path fill="url(#lines)" d="M0 0H800V480H0Z"/>
+<g transform="rotate(-8 400 240)" stroke="#122969" stroke-width="5">
+<rect x="147" y="92" width="510" height="345" rx="18" fill="#2855ff"/><rect x="131" y="73" width="510" height="345" rx="18" fill="#fff"/>
+<path d="M131 128H640M169 171H330M169 190H285"/>
+<path fill="#2454ff" stroke="none" d="M176 372V306H232V372ZM261 372V255H317V372ZM346 372V284H402V372ZM431 372V203H487V372ZM516 372V161H572V372Z"/>
+<circle cx="596" cy="301" r="98" fill="#ffe76a"/><path d="M551 302L584 335L648 266" stroke-width="16" fill="none"/></g></svg>

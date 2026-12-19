@@ -6,9 +6,8 @@ export const starters: Array<{ name: string; recipe: Recipe }> = [
     name: 'Night Garden Walk',
     recipe: {
       name: 'Night Garden Walk',
-      idea: 'A cinematic event page for a guided after-dark botanical walk, with the route, schedule, safety notes, and a clear RSVP.',
-      audience:
-        'Curious locals and amateur photographers looking for a memorable evening outdoors',
+      idea: 'Explore the route, check the schedule and safety notes, then RSVP for a guided garden walk after dark.',
+      audience: 'Local nature lovers and amateur photographers',
       direction: 'cinematic',
       shape: 'event',
       sections: ['hero', 'how-it-works', 'gallery', 'proof', 'cta'],
@@ -21,7 +20,7 @@ export const starters: Array<{ name: string; recipe: Recipe }> = [
     name: 'Sunday Kiln',
     recipe: {
       name: 'Sunday Kiln',
-      idea: 'A warm small-shop site for a ceramicist selling a limited collection of hand-thrown cups, bowls, and serving pieces.',
+      idea: 'Browse a small collection of hand-thrown cups, bowls and serving pieces, then order directly from the ceramicist.',
       audience:
         'Home cooks and gift shoppers who value useful, handmade objects',
       direction: 'editorial',
@@ -36,9 +35,8 @@ export const starters: Array<{ name: string; recipe: Recipe }> = [
     name: 'Freelance Ledger',
     recipe: {
       name: 'Freelance Ledger',
-      idea: 'A crisp product site for a lightweight client and invoice tracker built for independent creatives.',
-      audience:
-        'Freelancers who want proposals, project status, invoices, and payment reminders in one calm place',
+      idea: 'See how to track projects, send invoices and follow up on late payments, then try the app.',
+      audience: 'Independent creatives who manage their own billing',
       direction: 'precise',
       shape: 'product',
       sections: ['hero', 'how-it-works', 'features', 'pricing', 'faq', 'cta'],

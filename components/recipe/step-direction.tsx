@@ -1,16 +1,16 @@
 import { Check } from 'lucide-react';
 
 import { visualDirections } from '@/lib/recipe/catalog';
-import type { VisualDirection } from '@/lib/recipe/types';
-import { ContinueButton } from './continue-button';
+import { Sample } from './sample';
+import type { Recipe, VisualDirection } from '@/lib/recipe/types';
 import { StepHeading } from './step-heading';
 
 type Props = {
-  direction: VisualDirection | null;
+  recipe: Recipe;
   onSelect: (id: VisualDirection) => void;
 };
 
-export function StepDirection({ direction, onSelect }: Props) {
+export function StepDirection({ recipe, onSelect }: Props) {
   return (
     <section
       id="visual-direction"
@@ -21,14 +21,17 @@ export function StepDirection({ direction, onSelect }: Props) {
         number="02"
         label="The feeling"
         titleId="direction-title"
-        title="Choose a visual direction."
+        title="What should it feel like?"
       >
-        <p>Pick the closest starting point. You can refine it later.</p>
+        <p>
+          Compare your site in four styles. Pick the one that fits your
+          audience.
+        </p>
       </StepHeading>
 
       <div className="direction-grid">
         {visualDirections.map((item) => {
-          const selected = direction === item.id;
+          const selected = recipe.direction === item.id;
           return (
             <button
               key={item.id}
@@ -38,21 +41,7 @@ export function StepDirection({ direction, onSelect }: Props) {
               aria-label={`Select ${item.label} visual direction`}
               onClick={() => onSelect(item.id)}
             >
-              <span
-                className={`direction-preview ${item.previewClass}`}
-                aria-hidden="true"
-              >
-                <span className="preview-kicker">Make something clear</span>
-                <span className="preview-title">
-                  A good site starts with a point of view.
-                </span>
-                <span className="preview-rule" />
-                <span className="preview-blocks">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-              </span>
+              <Sample recipe={{ ...recipe, direction: item.id }} mini />
               <span className="direction-card__copy">
                 <span>
                   <strong>{item.label}</strong>
@@ -66,8 +55,6 @@ export function StepDirection({ direction, onSelect }: Props) {
           );
         })}
       </div>
-
-      <ContinueButton target="site-shape">Next: shape the page</ContinueButton>
     </section>
   );
 }

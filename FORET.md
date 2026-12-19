@@ -36,13 +36,16 @@ The MVP is a single Vinext/React route. Curated options live locally as typed da
 
 ## Implementation notes
 
+- The header moves among six steps without changing the URL hash. The prompt editor stays mounted so that manual edits survive navigation. Regeneration restores the current choices.
+- Start blank opens an empty recipe. Changing examples requires confirmation if the visitor has custom choices or prompt edits.
+
 - The sticky build ticket is the walkthrough's persistent feedback surface; every choice updates it immediately.
 - On wide screens the ticket is capped to the available viewport and scrolls independently; below 980px it returns to normal document flow and a mobile brief sheet (`mobile-brief-bar.tsx`) opens the same ticket from a fixed summary bar.
-- The ticket lists every selected section and UI pattern by name, while its miniature preview also reflects direction, shape, selection counts, motion, and access, and the decision list adds an Audience row once that field is filled.
+- The ticket shows the actual site name, purpose, example artwork and action. Desktop and phone modes change the layout. Select any summary row to revisit that decision.
 - The generated prompt is intentionally deterministic so the same recipe always produces the same brief, and it stays editable in a textarea before copying or sending to ChatGPT.
 - Each site shape ships a starter set of default sections and patterns; picking a shape applies its defaults unless the visitor has already customized away from the previous shape's defaults, and a "Use the starter set" button can reapply them explicitly.
 - A small set of curated mismatch hints (at most two at a time) flag combinations that are usually a mistake, like a command menu on an event page.
-- Part 4 selections render as recognizable miniature UI specimens in catalog order—bento, tabs, accordion, carousel, dialog, and command palette—with a six-item cap, a plain-list specimen for "Keep it plain", and reduced-motion-safe entry feedback.
+- The Patterns step shows each layout with a short definition. The ticket lists all selected patterns.
 - CSS previews communicate visual direction, UI patterns, and motion without making external assets part of the critical path.
 - Desktop and narrow mobile layouts must remain usable without horizontal overflow, and motion respects `prefers-reduced-motion`.
 - Recipe state round-trips through the URL hash (`lib/recipe/url-state.ts`), so a shared link restores the exact same choices.

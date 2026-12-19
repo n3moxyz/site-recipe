@@ -11,7 +11,8 @@ import {
 
 import { CHATGPT_SITES_URL, chatgptComposeUrl } from '@/lib/recipe/catalog';
 
-const IDLE_STATUS = 'You can edit the copied prompt before you build.';
+const IDLE_STATUS =
+  'Edit the prompt before copying. A share link includes your choices and text fields, but excludes manual prompt edits.';
 const COPIED_STATUS = 'Your build prompt is ready to paste.';
 const COPY_BLOCKED_STATUS =
   'Copying was blocked. The brief is selected, so press Ctrl+C or Cmd+C to copy it.';
@@ -20,10 +21,10 @@ const SHARE_STATUS =
 const SHARE_BLOCKED_STATUS =
   'Copying was blocked. Copy this page URL from the address bar to share it.';
 const SEND_HELP =
-  'Send brief to ChatGPT opens ChatGPT in a new tab and sends this brief as a new chat.';
+  'Sending opens ChatGPT in a new tab with your prompt in the URL.';
 const SEND_TOO_LONG =
   'This brief is too long to send automatically. Copy it, then paste it into ChatGPT.';
-const SEND_LABEL = 'Send brief to ChatGPT';
+const SEND_LABEL = 'Send to ChatGPT';
 const OPEN_LABEL = 'Open ChatGPT';
 const REGENERATED_STATUS = 'Brief regenerated from your choices.';
 const NOT_READY_STATUS =
@@ -127,7 +128,7 @@ function useDraft(prompt: string, ready: boolean): DraftState {
     composeUrl,
     // Copy takes the draft, and the draft is the user's to type — so an
     // incomplete recipe only blocks copying while the text is still ours.
-    blocked: !ready && edit === null,
+    blocked: !draft.trim() || (!ready && edit === null),
     live: status.feedback,
     // Over its length cap `chatgptComposeUrl` drops the brief, so an edited
     // draft can silently open an empty chat. Say that instead of promising it.
@@ -144,7 +145,12 @@ async function copyPrompt(deps: ActionDeps) {
   const { blocked, draft, editor, status } = deps;
 
   if (blocked) {
-    status.show({ text: NOT_READY_STATUS, copied: false });
+    status.show({
+      text: !draft.trim()
+        ? 'Enter a prompt or regenerate from your choices.'
+        : NOT_READY_STATUS,
+      copied: false,
+    });
     return;
   }
   if (await copyText(draft)) {
@@ -183,8 +189,6 @@ function finishActions(deps: ActionDeps) {
       status.show({ text: REGENERATED_STATUS, copied: false });
     },
     startOver: () => {
-      status.clear();
-      setEdit(null);
       deps.onReset();
     },
   };
@@ -261,7 +265,7 @@ function FinishActions({
   return (
     <div className="finish-actions">
       <CopyButton blocked={blocked} copied={copied} onCopy={onCopy} />
-      <SendLink composeUrl={composeUrl} tooLong={tooLong} />
+      {!blocked && <SendLink composeUrl={composeUrl} tooLong={tooLong} />}
       <button type="button" className="share-button" onClick={onShare}>
         <Link2 /> Copy share link
       </button>
@@ -286,8 +290,8 @@ function FinishHeading({ ready }: { ready: boolean }) {
   return (
     <div className="finish-heading">
       <div>
-        <p className="utility-label">Your finished recipe</p>
-        <h3 id="finish-title">Ready for ChatGPT Sites.</h3>
+        <p className="utility-label">ChatGPT Sites</p>
+        <h1 id="finish-title">Your build prompt</h1>
       </div>
       <span
         id={READY_BADGE_ID}
@@ -312,7 +316,7 @@ function PromptEditor({ value, editor, onEdit }: EditorProps) {
       id="prompt-editor"
       className="prompt-editor"
       aria-label="Build prompt, editable"
-      rows={16}
+      rows={12}
       spellCheck={false}
       value={value}
       onChange={(event) => onEdit(event.target.value)}
@@ -352,9 +356,16 @@ type Props = {
   onReset: () => void;
   /** Writes the pending hash immediately so `location.href` is shareable. */
   onFlushHash: () => void;
+  onEdited: (edited: boolean) => void;
 };
 
-export function FinishPanel({ prompt, ready, onReset, onFlushHash }: Props) {
+export function FinishPanel({
+  prompt,
+  ready,
+  onReset,
+  onFlushHash,
+  onEdited,
+}: Props) {
   const state = useDraft(prompt, ready);
   const { draft, live, tooLong } = state;
   const actions = finishActions({ ...state, onReset, onFlushHash });
@@ -367,10 +378,20 @@ export function FinishPanel({ prompt, ready, onReset, onFlushHash }: Props) {
     >
       <FinishHeading ready={ready} />
 
+      {state.edit !== null && (
+        <p className="manual">
+          You’re editing a custom prompt. Regenerate to replace your edits with
+          the latest choices.
+        </p>
+      )}
       <PromptEditor
         value={draft}
         editor={state.editor}
-        onEdit={state.setEdit}
+        onEdit={(value) => {
+          state.setEdit(value);
+          onEdited(true);
+          state.status.clear();
+        }}
       />
 
       <FinishActions
@@ -381,7 +402,10 @@ export function FinishPanel({ prompt, ready, onReset, onFlushHash }: Props) {
         edited={state.edit !== null}
         onCopy={actions.copy}
         onShare={actions.share}
-        onRegenerate={actions.regenerate}
+        onRegenerate={() => {
+          actions.regenerate();
+          onEdited(false);
+        }}
         onReset={actions.startOver}
       />
       <FinishStatus message={live?.text ?? ''} tooLong={tooLong} />

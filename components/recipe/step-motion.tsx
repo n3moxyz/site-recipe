@@ -4,7 +4,6 @@ import { motionLevels } from '@/lib/recipe/catalog';
 import type { Hint } from '@/lib/recipe/defaults';
 import type { MotionLevel } from '@/lib/recipe/types';
 import { ChoiceHints } from './choice-hints';
-import { ContinueButton } from './continue-button';
 import { StepHeading } from './step-heading';
 
 type Props = {
@@ -20,9 +19,9 @@ export function StepMotion({ motion, hints, onSelect }: Props) {
         number="05"
         label="The movement"
         titleId="motion-title"
-        title="Decide how alive it should feel."
+        title="How much movement?"
       >
-        <p>Choose one motion philosophy. A site rarely needs every effect.</p>
+        <p>Choose how elements appear when someone visits your site.</p>
       </StepHeading>
 
       <div className="motion-grid">
@@ -61,8 +60,6 @@ export function StepMotion({ motion, hints, onSelect }: Props) {
       </div>
 
       <ChoiceHints hints={hints} prefix="motion-" />
-
-      <ContinueButton target="access">Next: choose who gets in</ContinueButton>
     </section>
   );
 }

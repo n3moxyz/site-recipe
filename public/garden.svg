@@ -1,0 +1,31 @@
+<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#090e34"/><stop offset=".42" stop-color="#233ba0"/><stop offset=".8" stop-color="#7793ff"/><stop offset="1" stop-color="#ffd2bc"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#fff8c5" stop-opacity=".7"/><stop offset="1" stop-color="#ffcdaf" stop-opacity="0"/></radialGradient>
+ <linearGradient id="water" x2=".2" y2="1"><stop stop-color="#ffe39a"/><stop offset=".36" stop-color="#a7c5ff"/><stop offset="1" stop-color="#5d7ddf"/></linearGradient>
+ <g id="fern" fill="currentColor">
+  <path d="M0 0 Q-22 -132 16 -236 Q-15 -120 5 0Z"/>
+  <path id="leaf" d="M0 0 Q5 -40 58 -66 Q38 -13 0 0Z"/>
+  <use href="#leaf" transform="translate(-4 -42) rotate(23)"/><use href="#leaf" transform="translate(-6 -79) rotate(14)"/><use href="#leaf" transform="translate(-4 -110) rotate(7) scale(.87)"/><use href="#leaf" transform="translate(0 -142) scale(.77)"/><use href="#leaf" transform="translate(5 -175) scale(.57)"/><use href="#leaf" transform="translate(11 -209) rotate(-16) scale(.54)"/>
+  <use href="#leaf" transform="translate(-4 -24) scale(-1 1)"/><use href="#leaf" transform="translate(-6 -58) scale(-1 1) rotate(-10)"/><use href="#leaf" transform="translate(-6 -97) scale(-.85 .87) rotate(-7)"/><use href="#leaf" transform="translate(-2 -129) scale(-.7 .84) rotate(-18)"/><use href="#leaf" transform="translate(3 -162) scale(-.54 .72) rotate(-17)"/><use href="#leaf" transform="translate(10 -192) scale(-.48 .59) rotate(-14)"/>
+ </g>
+ <path id="star" fill="#fff9bb" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12"/>
+ <g id="flowers"><path stroke="#77c5ac" stroke-width="3" fill="none" d="M0 0Q-23 -44 -2 -120 M-9 -67Q4 -85 29 -93 M-11 -45Q-19 -64 -39 -65"/><g fill="#ff865f"><path id="petal" d="M0 -113Q-22 -125 -16 -144Q-8 -144 -6 -135Q10 -168 9 -137Q32 -151 0 -113Z"/><use href="#petal" transform="translate(-22 -20) rotate(-25) scale(.66)"/><use href="#petal" transform="translate(-33 -16) rotate(39) scale(.84)"/></g></g>
+ <pattern id="dust" width="176" height="133" patternUnits="userSpaceOnUse" fill="#fff9c2"><circle cx="37" cy="28" r="1.8"/><circle cx="64" cy="75" r="1"/><circle cx="143" cy="104" r="2.2"/><circle cx="166" cy="36" r="1"/><circle cx="17" cy="93" r="1.1"/><circle cx="93" cy="6" r="1.3"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V480H0Z"/>
+<path fill="url(#dust)" d="M0 0H800V320H0Z"/>
+<circle cx="582" cy="171" r="178" fill="url(#aura)"/><circle cx="582" cy="171" r="84" fill="#fff4c5"/>
+<path fill="#4659b1" d="M0 254Q163 142 393 229T800 172V420H0Z"/>
+<path fill="#1d3277" d="M0 162Q170 303 300 249T579 278Q710 223 800 204V480H0Z"/>
+<path fill="#103654" d="M0 206Q405 344 590 288T800 234V480H0Z"/>
+<path fill="url(#water)" d="M308 305H750L574 480H233L466 382L510 344Z"/>
+<path fill="#fff2ca" d="M521 307H658L564 315H626L531 321L602 325L502 328L583 334L466 348L572 331L521 326L579 315Z"/>
+<path fill="#061b38" d="M0 274Q238 262 530 332Q440 352 369 356Q485 385 212 480H0ZM800 235Q669 299 616 325L688 333Q580 349 491 381Q594 393 392 480H800Z"/>
+<g color="#0e6666"><use href="#fern" transform="translate(686 409) rotate(16)"/><use href="#fern" transform="translate(196 494) rotate(35) scale(.83)"/><use href="#fern" transform="translate(87 419) rotate(-19)"/></g>
+<g color="#08142e"><use href="#fern" transform="translate(806 391) rotate(-12) scale(1.7)"/><use href="#fern" transform="translate(819 -25) rotate(212) scale(.85)"/><use href="#fern" transform="translate(-13 -38) rotate(132) scale(1.12)"/><use href="#fern" transform="translate(-26 346) rotate(14) scale(1.3)"/></g>
+<g color="#228783"><use href="#fern" transform="translate(791 502) rotate(-36)"/><use href="#fern" transform="translate(604 504) rotate(25) scale(.75)"/><use href="#fern" transform="translate(56 510) rotate(30) scale(.9)"/></g>
+<use href="#flowers" transform="translate(680 453) rotate(-18)"/><use href="#flowers" transform="translate(138 441) rotate(19)"/><use href="#flowers" transform="translate(225 478) rotate(35) scale(.67)"/>
+<g color="#07132f"><use href="#fern" transform="translate(739 518) rotate(-49)"/><use href="#fern" transform="translate(863 459) rotate(-47)"/><use href="#fern" transform="translate(50 514) rotate(58)"/><use href="#fern" transform="translate(284 517) rotate(33) scale(.65)"/></g>
+<use href="#star" x="152" y="110"/><use href="#star" x="450" y="86"/><use href="#star" x="385" y="326"/><use href="#star" x="678" y="229"/><use href="#star" x="532" y="395"/><use href="#star" x="338" y="162"/>
+</svg>

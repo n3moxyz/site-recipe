@@ -6,7 +6,7 @@ This repository was created for a one-hour ChatGPT Sites hackathon. The first re
 
 ## What the site hopes to achieve
 
-It's a guided decision funnel for non-designers starting a ChatGPT Sites project. The thesis is that beginners have ideas but lack vocabulary, so it teaches vocabulary through six curated choices instead of a tour: idea, visual direction, page shape plus sections, UI patterns, motion level, and access method. A sticky "live build brief" ticket reflects every choice immediately, and the output is a deterministic prompt the user copies into ChatGPT Sites. Everything runs client-side in one React route with no backend, and the whole thing is meant to finish in under two minutes.
+It's a guided decision funnel for non-designers starting a ChatGPT Sites project. The thesis is that beginners have ideas but lack vocabulary, so it teaches vocabulary through six curated choices instead of a tour: idea, visual direction, page shape plus sections, UI patterns, motion level, and access method. The live preview switches between desktop and phone layouts, and the output is a deterministic prompt the user copies into ChatGPT Sites. Everything runs client-side in one React route with no backend, and the whole thing is meant to finish in under two minutes.
 
 ## First run
 
@@ -36,7 +36,7 @@ npm test
 - Each page type ships a starter set of sections and UI patterns, and a short list of curated hints flags combinations that usually miss, like a command menu on an event page.
 - The generated build prompt is editable before you copy it, and "Regenerate from choices" restores the generated version.
 - Every choice round-trips through the URL hash, so a shared link restores the whole recipe.
-- Below 980px the sticky live brief becomes a fixed summary bar that opens the same brief in a sheet.
+- At 980px and below, Live preview opens a sheet. Select a row to edit the corresponding choice. Share links include the recipe fields and omit manual prompt edits.
 
 ## Product slice
 

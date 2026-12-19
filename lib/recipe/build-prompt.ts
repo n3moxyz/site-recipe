@@ -16,7 +16,7 @@ const MOTION_TAIL =
   'Respect reduced-motion preferences and never let animation delay the main task.';
 
 const QUALITY_BAR =
-  'Quality bar: responsive from mobile to desktop, WCAG-aware contrast and focus states, concise copy, semantic structure, fast loading, and no decorative interaction that competes with the content.';
+  'Use concise copy, semantic HTML, readable contrast and visible keyboard focus. Ask for missing facts such as dates, prices or testimonials. Never invent them. Test the main action on mobile and desktop. If a service is unavailable, explain what needs connecting before launch. Never simulate a successful submission or sign-in.';
 
 /**
  * Lower-cases only the first character, so notes and `use` sentences can be

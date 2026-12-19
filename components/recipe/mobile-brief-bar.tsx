@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
-import { TOTAL_STEPS } from '@/lib/recipe/progress';
 import type { Recipe } from '@/lib/recipe/types';
 import { LiveBrief, liveBriefTitleId } from './live-brief';
 
 type Props = {
   recipe: Recipe;
   briefPulse: boolean;
-  completed: number;
+  go: (index: number) => void;
 };
 
 /** Mirrors the `@media (max-width: 980px)` guard on `.brief-bar` in CSS. */
@@ -36,7 +35,7 @@ function isBackdropClick(dialog: HTMLDialogElement, event: MouseEvent) {
 }
 
 /** A fixed summary bar (≤ 980px) that opens the live brief in a sheet. */
-export function MobileBriefBar({ recipe, briefPulse, completed }: Props) {
+export function MobileBriefBar({ recipe, briefPulse, go }: Props) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -99,10 +98,8 @@ export function MobileBriefBar({ recipe, briefPulse, completed }: Props) {
           <span className="brief-bar__name">
             {recipe.name || 'Untitled site'}
           </span>
-          <span className="brief-bar__meta">
-            {completed} of {TOTAL_STEPS} complete
-          </span>
-          <span className="brief-bar__open">Open brief</span>
+
+          <span className="brief-bar__open">Live preview</span>
         </button>
       </div>
       <dialog
@@ -113,7 +110,7 @@ export function MobileBriefBar({ recipe, briefPulse, completed }: Props) {
         <button
           type="button"
           className="brief-sheet__close"
-          aria-label="Close brief"
+          aria-label="Close preview"
           onClick={closeSheet}
         >
           <X aria-hidden="true" />
@@ -122,8 +119,10 @@ export function MobileBriefBar({ recipe, briefPulse, completed }: Props) {
           recipe={recipe}
           briefPulse={briefPulse}
           idPrefix="sheet"
-          compact
-          onNavigate={closeSheet}
+          go={(index) => {
+            closeSheet();
+            go(index);
+          }}
         />
       </dialog>
     </>

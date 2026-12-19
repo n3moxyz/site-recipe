@@ -21,7 +21,7 @@ export function StepHeading({
       <span className="step-number">{number}</span>
       <div>
         <p className="utility-label">{label}</p>
-        <h2 id={titleId}>{title}</h2>
+        <h1 id={titleId}>{title}</h1>
         {children}
       </div>
     </div>

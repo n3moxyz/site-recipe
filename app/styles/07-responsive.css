@@ -1,188 +1,232 @@
+@media (max-width: 1120px) {
+  .site-header {
+    padding-inline: 20px;
+  }
+  .site-header nav {
+    gap: 12px;
+  }
+  .site-header nav button {
+    gap: 5px;
+  }
+  .builder-column {
+    padding-inline: 28px;
+  }
+  .recipe-rail {
+    padding: 22px;
+  }
+}
 @media (max-width: 980px) {
   html {
-    /* Clear the fixed brief bar the same way we clear the sticky header. */
     scroll-padding-bottom: 88px;
+    scroll-padding-top: 16px;
   }
-
   body {
-    /* 84px is the bar's own height; the inset is what it adds on a notch. */
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
-
   .site-header {
+    display: grid;
     grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 10px 20px;
   }
-
-  .header-progress {
-    display: none;
+  .site-header nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
   }
-
+  .site-header .review {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .page-shell {
-    grid-template-columns: 1fr;
+    display: block;
+    max-width: 790px;
+    min-height: auto;
   }
-
-  .builder-column {
-    border-right: 0;
-  }
-
   .recipe-rail {
     display: none;
   }
-
-  .brief-bar {
-    position: fixed;
-    z-index: 40;
-    display: flex;
-    inset: auto 0 0;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--ink);
-    background: white;
-  }
-
-  /*
-   * Touch targets. `.section-choice` (86px), `.share-button` and
-   * `.regenerate-button` (46px) are deliberately left out: a `min-height`
-   * declared here would shrink them rather than grow them.
-   */
-  .starter-chip,
-  .starter-set-button,
-  .resource-footer a,
-  .ticket-link,
-  .quiet-link,
-  .brand,
-  .brief-sheet__close {
-    min-height: 44px;
-  }
-
   .recipe-ticket {
     position: relative;
     top: auto;
     max-height: none;
     overflow: visible;
-    overscroll-behavior: auto;
-    scrollbar-gutter: auto;
-    max-width: 620px;
+    max-width: 536px;
     margin: 0 auto;
   }
+  .brief-bar {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    inset: auto 0 0;
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ink);
+    background: white;
+  }
+  .brief-bar .brief-bar__open {
+    font-size: 0.94rem;
+    border: 1px solid var(--blue);
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+  .brief-sheet__close {
+    margin: 10px 16px 0 auto;
+  }
+  .devices button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .resource-footer a {
+    min-height: 44px;
+  }
 }
-
 @media (max-width: 760px) {
   .shape-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
   .motion-grid,
   .access-grid {
     grid-template-columns: 1fr;
   }
-
   .motion-stage {
-    height: 180px;
+    height: 112px;
   }
 }
-
 @media (max-width: 640px) {
   .site-header {
-    min-height: 64px;
+    padding: 10px 16px 8px;
   }
-
-  /*
-   * The label below is taken out of flow at this width, leaving the arrow icon
-   * as the only in-flow child, so the link would size to a 20px-wide target.
-   */
-  .quiet-link {
-    min-width: 44px;
-    justify-content: center;
+  .brand {
+    font-size: 1.2rem;
   }
-
-  .quiet-link__text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+  .brand-icon {
+    width: 31px;
   }
-
-  .quiet-link svg {
-    width: 20px;
+  .site-header .review {
+    font-size: 0.85rem;
+    padding: 8px 10px;
   }
-
+  .site-header nav {
+    gap: 2px;
+  }
+  .site-header nav button {
+    flex-direction: column;
+    font-size: 0.75rem;
+    min-width: 40px;
+    gap: 4px;
+  }
+  .site-header nav span {
+    width: 21px;
+    height: 21px;
+    font-size: 0.75rem;
+  }
   .builder-column {
-    padding: 48px 18px 80px;
+    padding: 26px 18px 34px;
   }
-
-  .eyebrow span:last-child {
-    display: none;
+  .eyebrow {
+    font-size: 0.75rem;
+    gap: 7px;
+    letter-spacing: 0;
+    margin-bottom: 10px;
   }
-
   h1 {
-    font-size: clamp(3.2rem, 17vw, 5.2rem);
+    font-size: clamp(2.6rem, 11.4vw, 3.5rem);
   }
-
+  .intro {
+    margin-top: 10px;
+  }
+  .examples-title {
+    margin-top: 12px;
+  }
+  .starter-row {
+    gap: 9px;
+  }
+  .swatch {
+    height: 64px;
+  }
+  .starter strong {
+    font-size: 0.875rem;
+    padding: 8px;
+    overflow-wrap: anywhere;
+  }
+  .swatch span {
+    inset: 4px 4px auto auto;
+  }
+  .idea-fields {
+    gap: 14px;
+    margin-top: 20px;
+  }
   .step-heading {
-    grid-template-columns: 48px 1fr;
-    gap: 12px;
+    gap: 10px;
   }
-
+  .step-heading h1 {
+    font-size: 2rem;
+  }
   .step-number {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
   }
-
   .direction-grid,
-  .shape-grid,
   .pattern-grid,
   .section-picker {
     grid-template-columns: 1fr;
   }
-
   .section-choice,
   .section-choice:nth-child(2n),
   .section-choice:nth-last-child(-n + 2) {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--line);
   }
-
   .section-choice:last-child {
     border-bottom: 0;
   }
-
-  .direction-preview {
-    min-height: 180px;
+  .shape-card {
+    padding: 10px;
   }
-
-  .recipe-rail {
-    padding: 32px 18px 56px;
+  .shape-card__title {
+    gap: 4px;
+    flex-wrap: wrap;
   }
-
+  .shape-card small {
+    margin-top: 10px;
+  }
+  .subsection-heading {
+    display: flex;
+    flex-wrap: wrap;
+  }
   .finish-heading {
     flex-direction: column;
+    gap: 10px;
   }
-
-  .ticket-index {
-    position: static;
-    display: block;
-    margin-bottom: 8px;
+  .finish-actions > * {
+    width: 100%;
+    font-size: 0.94rem;
   }
-
-  .ticket-copy h2 {
-    max-width: none;
+  .recipe-ticket {
+    padding: 14px;
   }
-
-  .ticket-decisions .ticket-decision {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-
-  .ticket-decisions dd {
-    text-align: left;
+  .step-actions .continue-button {
+    padding-inline: 16px;
   }
 }
-
+@media (max-width: 375px) {
+  .site-header .review svg {
+    display: none;
+  }
+  .site-header,
+  .builder-column {
+    padding-inline: 12px;
+  }
+  .starter strong {
+    padding: 7px 4px;
+    font-size: 0.8125rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: -0.045em;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -195,5 +239,107 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+#project-audience {
+  field-sizing: content;
+  min-height: 47px;
+  resize: vertical;
+}
+.site-header,
+.site-header nav {
+  flex-wrap: wrap;
+}
+.site-header button,
+.step-actions button,
+.examples-title button {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 981px) and (max-height: 810px) {
+  .builder-column {
+    padding-block-start: 22px;
+  }
+  .intro {
+    margin-top: 10px;
+  }
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+  .examples-title {
+    margin-top: 6px;
+  }
+  .swatch {
+    height: 70px;
+  }
+  .idea-fields {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  .step-actions {
+    margin-top: 16px;
+  }
+  .recipe-rail {
+    padding-block-start: 22px;
+  }
+}
+@media (max-width: 640px) {
+  .pattern-card {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .pattern-art {
+    height: 100%;
+    min-height: 106px;
+    padding: 12px 8px;
+    gap: 4px;
+    border-bottom: none;
+    border-inline-end: 1px solid var(--ink);
+    align-content: center;
+  }
+  .pattern-art--bento {
+    grid-template-rows: repeat(2, 32px);
+  }
+  .pattern-art--tabs {
+    grid-template-rows: 14px 54px;
+  }
+  .pattern-art--accordion {
+    grid-template-rows: repeat(4, 16px);
+  }
+  .pattern-art--command {
+    grid-template-rows: 20px repeat(3, 12px);
+  }
+  .pattern-art--dialog i:first-child {
+    inset: 28% 12%;
+  }
+  .pattern-art--carousel {
+    align-items: center;
+  }
+  .pattern-art--carousel i {
+    height: 40px;
+  }
+  .pattern-art--carousel i:nth-child(2) {
+    height: 56px;
+  }
+  .pattern-card__body {
+    padding: 12px;
+    min-height: auto;
+  }
+  .plain-name {
+    margin: 4px 0;
+  }
+  .pattern-card__topline {
+    gap: 4px;
+  }
+}
+
+/* Allow long labels to wrap within the mobile toolbar and action row. */
+.site-header nav,
+.step-actions > button {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 980px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }

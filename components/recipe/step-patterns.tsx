@@ -4,7 +4,6 @@ import { uiPatterns } from '@/lib/recipe/catalog';
 import type { Hint } from '@/lib/recipe/defaults';
 import type { UiPattern } from '@/lib/recipe/types';
 import { ChoiceHints } from './choice-hints';
-import { ContinueButton } from './continue-button';
 import { StepHeading } from './step-heading';
 
 type Props = {
@@ -24,12 +23,9 @@ export function StepPatterns({ patterns, hints, onToggle }: Props) {
         number="04"
         label="The ingredients"
         titleId="patterns-title"
-        title="Add UI only where it helps."
+        title="How will visitors interact?"
       >
-        <p>
-          Learn the name, understand the job, then select the patterns your
-          content needs.
-        </p>
+        <p>Choose as many patterns as you need, or select Keep it plain.</p>
       </StepHeading>
 
       <div className="pattern-grid">
@@ -63,9 +59,7 @@ export function StepPatterns({ patterns, hints, onToggle }: Props) {
                     {selected ? <Check /> : null}
                   </span>
                 </span>
-                <span className="plain-name">
-                  Also called: {pattern.plainName}
-                </span>
+                <span className="plain-name">{pattern.plainName}</span>
                 <small>{pattern.use}</small>
               </span>
             </button>
@@ -74,15 +68,6 @@ export function StepPatterns({ patterns, hints, onToggle }: Props) {
       </div>
 
       <ChoiceHints hints={hints} prefix="pattern-" />
-
-      <p className="pattern-tip">
-        <strong>Small rule:</strong> if a plain list would work better, use the
-        list. Interaction should clarify—not decorate.
-      </p>
-
-      <ContinueButton target="motion">
-        Next: set the motion level
-      </ContinueButton>
     </section>
   );
 }

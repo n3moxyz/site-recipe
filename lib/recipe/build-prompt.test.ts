@@ -17,8 +17,8 @@ const nightGardenWalk = `Build a website for ChatGPT Sites using this brief.
 
 Name: Night Garden Walk
 Type: Event. Answer what, when, where, and who it is for above the fold, then make the RSVP or ticket action unmistakable.
-Audience: Curious locals and amateur photographers looking for a memorable evening outdoors
-Purpose: A cinematic event page for a guided after-dark botanical walk, with the route, schedule, safety notes, and a clear RSVP.
+Audience: Local nature lovers and amateur photographers
+Purpose: Explore the route, check the schedule and safety notes, then RSVP for a guided garden walk after dark.
 
 Visual direction: Cinematic. Immersive imagery, larger moments, and deliberate reveals. Use full-bleed imagery or dark backgrounds, large display type with tight tracking, and deliberate spacing between a few big moments. Keep body text on solid backgrounds for readability.
 
@@ -33,14 +33,14 @@ Motion: Expressive. One memorable sequence plus richer section transitions. One 
 
 Access: Public. The site should not require an account.
 
-Quality bar: responsive from mobile to desktop, WCAG-aware contrast and focus states, concise copy, semantic structure, fast loading, and no decorative interaction that competes with the content.`;
+Use concise copy, semantic HTML, readable contrast and visible keyboard focus. Ask for missing facts such as dates, prices or testimonials. Never invent them. Test the main action on mobile and desktop. If a service is unavailable, explain what needs connecting before launch. Never simulate a successful submission or sign-in.`;
 
 const sundayKiln = `Build a website for ChatGPT Sites using this brief.
 
 Name: Sunday Kiln
 Type: Small shop. Show the products first, keep the collection small and browsable, and make price and buying obvious.
 Audience: Home cooks and gift shoppers who value useful, handmade objects
-Purpose: A warm small-shop site for a ceramicist selling a limited collection of hand-thrown cups, bowls, and serving pieces.
+Purpose: Browse a small collection of hand-thrown cups, bowls and serving pieces, then order directly from the ceramicist.
 
 Visual direction: Editorial. Strong type, generous rhythm, and a clear reading path. Lead with typography: a large serif or grotesque display face, generous line height, a single-column reading measure around 65 characters, and whitespace instead of boxes. Keep color to ink, paper, and one accent.
 
@@ -56,14 +56,14 @@ Motion: Subtle. Soft reveals and responsive hover feedback. Fade-and-rise reveal
 
 Access: Public. The site should not require an account.
 
-Quality bar: responsive from mobile to desktop, WCAG-aware contrast and focus states, concise copy, semantic structure, fast loading, and no decorative interaction that competes with the content.`;
+Use concise copy, semantic HTML, readable contrast and visible keyboard focus. Ask for missing facts such as dates, prices or testimonials. Never invent them. Test the main action on mobile and desktop. If a service is unavailable, explain what needs connecting before launch. Never simulate a successful submission or sign-in.`;
 
 const freelanceLedger = `Build a website for ChatGPT Sites using this brief.
 
 Name: Freelance Ledger
 Type: Product or app. Explain the value in one screen, show it working, then make trying it the obvious next step.
-Audience: Freelancers who want proposals, project status, invoices, and payment reminders in one calm place
-Purpose: A crisp product site for a lightweight client and invoice tracker built for independent creatives.
+Audience: Independent creatives who manage their own billing
+Purpose: See how to track projects, send invoices and follow up on late payments, then try the app.
 
 Visual direction: Precise. Tight grids, useful labels, and calm technical confidence. Use a visible grid, compact monospaced labels for metadata, restrained type sizes, hairline rules, and a cool neutral palette with one signal color. Every element should look measured.
 
@@ -78,7 +78,7 @@ Motion: Subtle. Soft reveals and responsive hover feedback. Fade-and-rise reveal
 
 Access: Google sign-in. Use Google OAuth and include a non-Google fallback if the audience is mixed.
 
-Quality bar: responsive from mobile to desktop, WCAG-aware contrast and focus states, concise copy, semantic structure, fast loading, and no decorative interaction that competes with the content.`;
+Use concise copy, semantic HTML, readable contrast and visible keyboard focus. Ask for missing facts such as dates, prices or testimonials. Never invent them. Test the main action on mobile and desktop. If a service is unavailable, explain what needs connecting before launch. Never simulate a successful submission or sign-in.`;
 
 const emptyPrompt = `Build a website for ChatGPT Sites using this brief.
 
@@ -96,7 +96,7 @@ Motion: Open. Default to subtle motion. Respect reduced-motion preferences and n
 
 Access: Open. Recommend the least restrictive access method that fits the content.
 
-Quality bar: responsive from mobile to desktop, WCAG-aware contrast and focus states, concise copy, semantic structure, fast loading, and no decorative interaction that competes with the content.`;
+Use concise copy, semantic HTML, readable contrast and visible keyboard focus. Ask for missing facts such as dates, prices or testimonials. Never invent them. Test the main action on mobile and desktop. If a service is unavailable, explain what needs connecting before launch. Never simulate a successful submission or sign-in.`;
 
 function withRecipe(patch: Partial<Recipe>): Recipe {
   return { ...emptyRecipe, ...patch };

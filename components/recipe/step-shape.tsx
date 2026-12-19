@@ -11,7 +11,6 @@ import { pageSections, siteShapes } from '@/lib/recipe/catalog';
 import { type Hint, matchesStarterSet } from '@/lib/recipe/defaults';
 import type { PageSection, Recipe, SiteShape } from '@/lib/recipe/types';
 import { ChoiceHints } from './choice-hints';
-import { ContinueButton } from './continue-button';
 import { recipeLabels } from './labels';
 import { StepHeading } from './step-heading';
 
@@ -191,11 +190,11 @@ export function StepShape({
         number="03"
         label="The structure"
         titleId="shape-title"
-        title="Give the idea a useful shape."
+        title="What kind of site is it?"
       >
         <p>
-          Choose the page type, then keep only the sections that earn their
-          place.
+          Pick a type to get suggested sections and patterns. You can change
+          both.
         </p>
       </StepHeading>
 
@@ -208,10 +207,6 @@ export function StepShape({
       />
 
       <ChoiceHints hints={hints} prefix="section-" />
-
-      <ContinueButton target="ui-patterns">
-        Next: choose useful interactions
-      </ContinueButton>
     </section>
   );
 }

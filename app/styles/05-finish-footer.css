@@ -1,5 +1,5 @@
 .finish-panel {
-  margin-top: 56px;
+  margin-top: 0;
   padding: clamp(20px, 4vw, 34px);
   border: 1px solid var(--ink);
   border-radius: 14px;
@@ -16,7 +16,7 @@
   margin-bottom: 22px;
 }
 
-.finish-heading h3 {
+.finish-heading h1 {
   font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
@@ -27,7 +27,7 @@
   background: var(--mint);
   color: var(--ink);
   font-family: var(--font-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -54,7 +54,7 @@
   background: #0e1711;
   color: #e7eee9;
   font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   white-space: pre-wrap;
   resize: vertical;
@@ -63,7 +63,7 @@
 /*
  * The preview became an editable <textarea>, and iOS Safari zooms the whole
  * viewport whenever a focused form control computes under 16px — which the
- * terminal-sized 0.72rem above does. The `controls` layer already has a 1rem
+ * terminal-sized 0.9rem above does. The `controls` layer already has a 1rem
  * fallback, but this rule is unlayered and beats it, so restate it here.
  */
 @media (width < 48rem) {
@@ -151,7 +151,7 @@
   min-height: 18px;
   margin: 15px 0 0;
   color: #bac4bc;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
 }
 
 .resource-footer {
@@ -176,8 +176,7 @@
   gap: 8px;
 }
 
-.resource-footer a,
-.ticket-link {
+.resource-footer a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -186,7 +185,7 @@
   border-radius: 999px;
   background: white;
   color: inherit;
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
   transition:
@@ -194,21 +193,9 @@
     color 160ms ease;
 }
 
-.resource-footer a:hover,
-.ticket-link:hover {
+.resource-footer a:hover {
   background: var(--ink);
   color: white;
-}
-
-.ticket-link {
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 12px;
-  border-radius: 7px;
-}
-
-.ticket-link svg {
-  width: 14px;
 }
 
 @keyframes subtle-shift {
@@ -240,45 +227,17 @@
   }
 }
 
-@keyframes brief-pulse {
-  50% {
-    opacity: 0.62;
-    transform: translateX(4px);
-  }
+.manual {
+  font-size: 0.94rem;
+  color: var(--yellow);
+  margin-bottom: 12px;
 }
-
-@keyframes brief-lift {
-  50% {
-    transform: translateY(-5px);
-  }
+.finish-actions > * {
+  white-space: normal;
+  height: auto;
+  padding-block: 9px;
+  max-width: 100%;
 }
-
-@keyframes ingredient-add {
-  from {
-    opacity: 0;
-    transform: scale(0.72);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scene-ingredient {
-    animation: ingredient-add 180ms ease-out both;
-  }
-
-  .window-scene--motion-subtle .scene-action {
-    animation: brief-pulse 3.2s ease-in-out infinite;
-  }
-
-  .window-scene--motion-expressive .scene-action {
-    animation: brief-pulse 1.6s ease-in-out infinite;
-  }
-
-  .window-scene--motion-expressive .scene-card--one {
-    animation: brief-lift 2.2s ease-in-out infinite;
-  }
+.copy-status:empty {
+  display: none;
 }
