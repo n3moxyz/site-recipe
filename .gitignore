@@ -40,3 +40,6 @@ next-env.d.ts
 
 # typescript incremental cache
 tsconfig.tsbuildinfo
+
+# local tool output
+.local/
