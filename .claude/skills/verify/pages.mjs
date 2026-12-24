@@ -32,6 +32,14 @@ function screens({ check, visit, capture }, width) {
   });
 }
 
+/** Chrome contexts share one system clipboard, so only one check may copy and read at a time. */
+let clipboardFree = Promise.resolve();
+function withClipboard(run) {
+  const turn = clipboardFree.then(run);
+  clipboardFree = turn.catch(() => {});
+  return turn;
+}
+
 /** Blank start to copied prompt, then the share link in a new page. */
 function journey({ check, visit, capture, problem }, width) {
   return check(`blank to copied prompt ${width}`, width, async (page, where) => {
@@ -56,16 +64,21 @@ function journey({ check, visit, capture, problem }, width) {
     const prompt = await editor(page).inputValue();
     for (const wanted of ["Verify Supper Club", "reserve a seat"])
       if (!prompt.includes(wanted)) problem(where, `the prompt does not include "${wanted}"`);
-    await copy.dblclick();
-    await page.getByText("Your build prompt is ready to paste.").waitFor();
-    if ((await page.evaluate(() => navigator.clipboard.readText())) !== prompt)
+    const copied = await withClipboard(async () => {
+      await copy.dblclick();
+      await page.getByText("Your build prompt is ready to paste.").waitFor();
+      return page.evaluate(() => navigator.clipboard.readText());
+    });
+    if (copied !== prompt)
       problem(where, "the clipboard does not hold the prompt");
     const send = await page.locator(".open-sites-link").getAttribute("href");
     if (!send.startsWith("https://chatgpt.com/")) problem(where, `Send to ChatGPT points at ${send.slice(0, 60)}`);
     await capture(page, `complete-prompt-${width}`, where);
-    await page.getByRole("button", { name: "Copy share link" }).click();
-    await page.getByText("Share link copied.").waitFor();
-    const shared = await page.evaluate(() => navigator.clipboard.readText());
+    const shared = await withClipboard(async () => {
+      await page.getByRole("button", { name: "Copy share link" }).click();
+      await page.getByText("Share link copied.").waitFor();
+      return page.evaluate(() => navigator.clipboard.readText());
+    });
     const other = await page.context().newPage();
     await other.goto(shared);
     await other.locator(".site-header .review").click();
