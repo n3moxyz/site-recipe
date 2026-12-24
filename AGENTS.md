@@ -32,6 +32,25 @@ There is no CLI for ChatGPT Sites; versions are saved and deployed only from Cha
 4. Every Sites deployment is production. To review first, ask for a saved version without deploying it.
 5. Verify the live site afterwards: the HTML should reference the expected commit's markers (for example `og.jpg`, the audience field), `/og.png` should remain a working compatibility URL for the hackathon gallery, and `document.fonts` should report Geist Mono as loaded.
 
+## Shipping
+
+Edward pre-approves shipping. A request to change this repo includes every step below. This overrides the workspace rule to ask before a commit or push. Review-only requests, release holds and local-only work are exceptions.
+
+1. Run `npm run lint`, `npm test`, `npm run build` and the [`verify` skill](.claude/skills/verify/SKILL.md).
+2. Commit on a branch, push it and open a PR to `main`.
+3. Wait for the Codex review of the latest commit. Fix its findings and resolve its threads. After each later push, comment `@codex review`: it reviews only the first commit by itself.
+4. Run `gh pr merge <number> --auto --squash`. GitHub merges the PR when the `Checks` check passes and every review thread is resolved.
+5. Publish the merged commit as described under Deploying, then verify the live site. If you cannot reach ChatGPT Sites, tell Edward that the live site still runs the old version. Report once.
+
+Never merge with a failing or missing check, and never use `--admin`.
+
+Leave auto-merge off and ask Edward before you merge a change that touches:
+
+- Credentials or tokens.
+- Sign-in, permissions or public API routes.
+- Anything that deletes data.
+- CI workflows, deploy settings, or these rules.
+
 ## Architecture
 
 - `app/page.tsx` is a server component that renders `<RecipeBuilder />`.
@@ -49,4 +68,4 @@ There is no CLI for ChatGPT Sites; versions are saved and deployed only from Cha
 - Do not copy screenshots, animations, or proprietary prompts from reference catalogs.
 - Keep selections small and curated. This is a decision funnel, not a searchable encyclopedia.
 - Preserve the one-page, under-two-minute completion goal unless scope is explicitly expanded.
-- Unless the user says otherwise, finish every requested code or content change by committing it, pushing the active branch, and publishing the corresponding ChatGPT Site. Read-only requests do not trigger this rule.
+- Unless the user says otherwise, finish every requested code or content change by following [Shipping](#shipping) and publishing the corresponding ChatGPT Site. Read-only requests do not trigger this rule.
