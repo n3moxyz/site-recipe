@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Update React Server Components, Vinext, Vite and Cloudflare tooling to address published security advisories.
+
 ## 0.2.0
 
 - Navigate directly between six decisions, starting from an illustrated example or a blank recipe.
