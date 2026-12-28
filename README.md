@@ -53,3 +53,7 @@ The MVP helps a beginner:
 9. Share a link that restores every choice.
 
 Reference material — inspiration, not dependencies — includes [Name That UI](https://namethatui.com/), [shadcn/ui](https://ui.shadcn.com/), [Motion Sites](https://motionsites.ai/), and [Awwwards](https://www.awwwards.com/). We borrow vocabulary and interaction ideas, not protected assets or copied designs.
+
+## License
+
+[MIT](LICENSE). Third-party code is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
